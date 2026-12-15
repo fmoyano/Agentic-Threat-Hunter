@@ -1,5 +1,8 @@
-from typing import Protocol
 from collections.abc import Sequence
+from typing import Protocol
+
+from agentichunter.models import LLMResponse, Message
+
 
 class LLMClient(Protocol):
-    def generate(self):
+    def generate(self, messages: Sequence[Message]) -> LLMResponse: ...
