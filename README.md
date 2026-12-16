@@ -72,3 +72,7 @@ Before running either script, review its project, location and model settings an
 - [ ] Build an agent loop that selects a tool, inspects the result and decides whether to continue, with a limit on the number of steps.
 - [ ] Enrich indicators of compromise with threat intelligence and map supported findings to MITRE ATT&CK techniques.
 - [ ] Evaluate investigations against known scenarios, checking whether the cited events support the conclusions.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
