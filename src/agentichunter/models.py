@@ -1,7 +1,7 @@
 from dataclasses import dataclass, fields
 from typing import Literal, get_args
 
-Role = Literal["system", "user", "assistant"]
+Role = Literal["user", "assistant"]
 
 
 @dataclass(frozen=True)

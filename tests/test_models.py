@@ -6,13 +6,13 @@ from agentichunter.models import LLMResponse, Message, Role, TokenUsage
 
 
 # --------- Message Tests --------------
-@pytest.mark.parametrize("role", ["system", "user", "assistant"])
+@pytest.mark.parametrize("role", ["user", "assistant"])
 def test_message_valid_role(role: Role) -> None:
     m = Message(role, "hi")
     assert m.role == role
 
 
-@pytest.mark.parametrize("role", ["invalid", None])
+@pytest.mark.parametrize("role", ["system", "invalid", None])
 def test_message_invalid_role(role: str | None) -> None:
     with pytest.raises(ValueError):
         Message(role, "hi")
@@ -21,17 +21,17 @@ def test_message_invalid_role(role: str | None) -> None:
 @pytest.mark.parametrize("content", [1, None])
 def test_message_invalid_content_type(content: int | None) -> None:
     with pytest.raises(TypeError):
-        Message("system", content)
+        Message("user", content)
 
 
 def test_message_is_immutable() -> None:
-    m = Message("system", "hi")
+    m = Message("user", "hi")
     with pytest.raises(FrozenInstanceError):
         m.role = "assistant"
 
 
 def test_message_empty_content() -> None:
-    m = Message("system", "")
+    m = Message("user", "")
     assert m.content == ""
 
 

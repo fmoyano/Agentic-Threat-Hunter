@@ -27,12 +27,3 @@ class Conversation:
 
     def __iter__(self) -> Iterator[Message]:
         return iter(self._messages)
-
-
-c = Conversation()
-c.add_message(Message("system", "hola"))
-c.add_message(Message("system", "adios"))
-c.add_message(Message("system", "holaOtraVez"))
-
-for m in c:
-    print(m.role, m.content)

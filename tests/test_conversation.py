@@ -13,8 +13,8 @@ def test_new_conversation_is_empty() -> None:
 @pytest.fixture
 def conversation() -> Conversation:
     c = Conversation()
-    c.add_message(Message("system", "hi"))
-    c.add_message(Message("user", "hi back"))
+    c.add_message(Message("user", "hi"))
+    c.add_message(Message("assistant", "hi back"))
     return c
 
 
@@ -27,8 +27,8 @@ def test_add_message(conversation: Conversation) -> None:
 
 def test_message_order(conversation: Conversation) -> None:
     assert conversation.messages == (
-        Message("system", "hi"),
-        Message("user", "hi back"),
+        Message("user", "hi"),
+        Message("assistant", "hi back"),
     )
 
 
@@ -37,8 +37,8 @@ def test_invalid_message(conversation: Conversation) -> None:
         conversation.add_message("hello")
 
     assert conversation.messages == (
-        Message("system", "hi"),
-        Message("user", "hi back"),
+        Message("user", "hi"),
+        Message("assistant", "hi back"),
     )
 
 
@@ -58,9 +58,9 @@ def test_independent_conversations(conversation: Conversation) -> None:
 
 def test_messages_snapshot(conversation: Conversation) -> None:
     messages = conversation.messages
-    conversation.add_message(Message("system", "another message"))
+    conversation.add_message(Message("user", "another message"))
     assert len(messages) == 2
-    assert messages == (Message("system", "hi"), Message("user", "hi back"))
+    assert messages == (Message("user", "hi"), Message("assistant", "hi back"))
     assert len(conversation) == 3
 
 
@@ -74,9 +74,9 @@ def test_independent_iterators(conversation: Conversation) -> None:
 
     next(iter1)
     m1 = next(iter1)
-    assert m1.role == "user"
+    assert m1.role == "assistant"
     assert m1.content == "hi back"
 
     m2 = next(iter2)
-    assert m2.role == "system"
+    assert m2.role == "user"
     assert m2.content == "hi"
